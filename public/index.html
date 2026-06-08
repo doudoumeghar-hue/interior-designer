@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌿 Terrace Designer · IA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ── Sidebar ────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span class="logo-icon">🌿</span>
+      <div>
+        <h1 class="logo-title">Terrace Designer</h1>
+        <p class="logo-sub">Propulsé par Gemini AI</p>
+      </div>
+    </div>
+
+    <div class="sidebar-body">
+
+      <!-- Style -->
+      <div class="section">
+        <p class="section-label">Style</p>
+        <div class="grid-2">
+          <button class="chip active" data-group="style" data-value="scandinave">🌲 Scandinave</button>
+          <button class="chip" data-group="style" data-value="mediterraneen">🌊 Méditerranéen</button>
+          <button class="chip" data-group="style" data-value="contemporain">⬛ Contemporain</button>
+          <button class="chip" data-group="style" data-value="industriel">🔩 Industriel</button>
+          <button class="chip" data-group="style" data-value="boheme">🌸 Bohème</button>
+          <button class="chip" data-group="style" data-value="japandi">🎋 Japandi</button>
+        </div>
+      </div>
+
+      <!-- Couleurs -->
+      <div class="section">
+        <p class="section-label">Palette de couleurs</p>
+        <div class="color-grid">
+          <button class="color-chip active" data-group="color" data-value="neutre">
+            <span class="swatch" style="background:linear-gradient(135deg,#f5efe6,#c4b49a)"></span>
+            Neutre
+          </button>
+          <button class="color-chip" data-group="color" data-value="terracotta">
+            <span class="swatch" style="background:linear-gradient(135deg,#c0654a,#f2c4a0)"></span>
+            Terracotta
+          </button>
+          <button class="color-chip" data-group="color" data-value="bleu">
+            <span class="swatch" style="background:linear-gradient(135deg,#1a4b8c,#a8d0f0)"></span>
+            Bleu &amp; Blanc
+          </button>
+          <button class="color-chip" data-group="color" data-value="vert">
+            <span class="swatch" style="background:linear-gradient(135deg,#2d5016,#8ab85a)"></span>
+            Vert Nature
+          </button>
+          <button class="color-chip" data-group="color" data-value="noir">
+            <span class="swatch" style="background:linear-gradient(135deg,#1a1a1a,#7a6040)"></span>
+            Noir &amp; Teck
+          </button>
+          <button class="color-chip" data-group="color" data-value="pastel">
+            <span class="swatch" style="background:linear-gradient(135deg,#f7b8c4,#b5d5c5)"></span>
+            Pastel
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobilier -->
+      <div class="section">
+        <p class="section-label">Mobilier principal</p>
+        <div class="furniture-list">
+          <button class="furn-btn active" data-group="furniture" data-value="canape_l">
+            <span class="furn-icon">🛋️</span>
+            <span class="furn-text"><strong>Canapé en L</strong><small>+ fauteuils S + table extensible</small></span>
+          </button>
+          <button class="furn-btn" data-group="furniture" data-value="salon_complet">
+            <span class="furn-icon">☕</span>
+            <span class="furn-text"><strong>Salon complet</strong><small>Canapé + fauteuils + table basse</small></span>
+          </button>
+          <button class="furn-btn" data-group="furniture" data-value="table_haute">
+            <span class="furn-icon">🍷</span>
+            <span class="furn-text"><strong>Table haute</strong><small>+ tabourets de bar</small></span>
+          </button>
+          <button class="furn-btn" data-group="furniture" data-value="table_manger">
+            <span class="furn-icon">🍽️</span>
+            <span class="furn-text"><strong>Salle à manger</strong><small>Table extensible + 6 chaises</small></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Extras -->
+      <div class="section">
+        <p class="section-label">Éléments</p>
+        <div class="extras-grid">
+          <label class="extra"><input type="checkbox" name="bbq" checked><span>🔥 Coin BBQ</span></label>
+          <label class="extra"><input type="checkbox" name="parasol" checked><span>⛱️ Parasol</span></label>
+          <label class="extra"><input type="checkbox" name="mur_vegetal" checked><span>🌿 Mur végétal</span></label>
+          <label class="extra"><input type="checkbox" name="rangement"><span>📦 Rangement</span></label>
+          <label class="extra"><input type="checkbox" name="plantes" checked><span>🌺 Plantes</span></label>
+          <label class="extra"><input type="checkbox" name="eclairage"><span>✨ Éclairage</span></label>
+        </div>
+      </div>
+
+    </div><!-- /sidebar-body -->
+
+    <div class="sidebar-footer">
+      <button class="generate-btn" id="generateBtn">✨ Générer le design</button>
+    </div>
+  </aside>
+
+  <!-- ── Workspace ──────────────────────────────── -->
+  <main class="workspace">
+
+    <!-- Photo selection -->
+    <div class="workspace-block">
+      <div class="block-header">
+        <h2 class="block-title">📸 Photo de votre terrasse</h2>
+        <label class="upload-label">
+          ⬆ Importer une photo
+          <input type="file" id="fileInput" accept="image/*" hidden>
+        </label>
+      </div>
+      <div class="preset-row">
+        <div class="preset-thumb active" data-preset="1">
+          <img src="/presets/1.jpg" alt="Vue garde-corps">
+          <span>Vue garde-corps</span>
+        </div>
+        <div class="preset-thumb" data-preset="2">
+          <img src="/presets/2.jpg" alt="Vue grand angle">
+          <span>Grand angle</span>
+        </div>
+        <div class="preset-thumb" data-preset="3">
+          <img src="/presets/3.jpg" alt="Vue portes-fenêtres">
+          <span>Portes-fenêtres</span>
+        </div>
+        <div class="preset-thumb" data-preset="4">
+          <img src="/presets/4.jpg" alt="Vue latérale">
+          <span>Vue latérale</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Before / After -->
+    <div class="workspace-block">
+      <div class="comparison-grid">
+        <div class="compare-card">
+          <p class="compare-label">Avant</p>
+          <img id="originalImg" src="/presets/1.jpg" alt="Original">
+        </div>
+        <div class="compare-card">
+          <p class="compare-label">Après</p>
+          <div class="result-placeholder" id="resultPlaceholder">
+            <span>✨</span>
+            <p>Configurez votre style et cliquez sur<br><strong>Générer le design</strong></p>
+          </div>
+          <img id="resultImg" src="" alt="Résultat" style="display:none">
+        </div>
+      </div>
+
+      <div class="result-bar" id="resultBar" style="display:none">
+        <button class="bar-btn" id="downloadBtn">⬇ Télécharger</button>
+        <button class="bar-btn" id="regenerateBtn">🔄 Régénérer</button>
+        <details class="prompt-reveal">
+          <summary>Voir le prompt</summary>
+          <p id="promptText"></p>
+        </details>
+      </div>
+    </div>
+
+    <!-- Error message -->
+    <div class="error-bar" id="errorBar" style="display:none">
+      <span id="errorMsg"></span>
+      <button onclick="document.getElementById('errorBar').style.display='none'">✕</button>
+    </div>
+
+  </main>
+</div>
+
+<!-- Loading overlay -->
+<div class="loading-overlay" id="loadingOverlay" style="display:none">
+  <div class="loading-card">
+    <div class="spinner"></div>
+    <p class="loading-title">Génération en cours…</p>
+    <p class="loading-sub">L'IA imagine votre terrasse ✨</p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

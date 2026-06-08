@@ -1,0 +1,14 @@
+{
+  "name": "interior-designer",
+  "version": "1.0.0",
+  "description": "Terrace design configurator powered by Gemini AI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2"
+  }
+}
